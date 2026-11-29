@@ -76,6 +76,7 @@ extension LocalClient: DependencyKey {
                 guard let data = defaults.data(forKey: startupProfileKey(userId: userId)) else { return nil }
                 return try? decoder.decode(UserProfile.self, from: data)
             },
+            // a.flatmap(d.init(a))?? .standard ->  let x = a, let newInit = userdefault(x), 
             saveStartupProfile: { profile, userId in
                 let defaults = suiteName.flatMap(UserDefaults.init(suiteName:)) ?? .standard
                 guard let data = try? encoder.encode(profile) else { return }
