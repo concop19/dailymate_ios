@@ -56,10 +56,12 @@ struct AppFeature {
                 state.currentUserId = userId
                 let isAuthenticated = userId != nil
                 guard state.isAuthenticated != isAuthenticated else { return .none }
+                // trc do la false -> true , trc do la true -> false
                 state.isAuthenticated = isAuthenticated
                 // Làm mới form mỗi lần đăng nhập / đăng xuất.
                 state.auth = AuthFeature.State()
-
+                // neu user id ko ton tai
+              
                 guard let userId else {
                     state.onboarding = nil
                     state.isLoadingProfile = false
@@ -76,6 +78,8 @@ struct AppFeature {
                 } else {
                     state.isLoadingProfile = true
                 }
+                // van tai xun tu server de dam bao dong bo hoa
+                // và tiến trình này chạy trong 1 luồng khác ko blocking hệ thống
                 let supabaseClient = self.onboardingSupabaseClient
                 return .run { send in
                     do {

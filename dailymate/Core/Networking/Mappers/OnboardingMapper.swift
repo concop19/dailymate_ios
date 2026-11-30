@@ -4,7 +4,40 @@
 //
 //  Created by ManhLe on 11/19/26.
 //
-
+/* vì sao cần phải chuyển thru công
+ vì {
+ "settings": { "active_profile_id": "abc-123" },
+ "profiles": [
+   {
+     "profile_id": "abc-123",
+     "data": {
+       "display_name": null,
+       "gender": "male",
+       "birth_year": 2000,
+       "onboarding_completed_at": "2026-11-30T02:00:00Z"
+     }
+   }
+ ]
+}
+ ví dụ dữ liệu server trả về dưới dạng lồng.  setting sẽ nằm riêng,  profile là 1 object riêng
+ nhưng bản thân chỉ mún đơn giản là lưu hết vào 1 user profile vì bản này chỉ làm với 1 user
+ nên ánh xạ lại
+ UserProfile(
+     profileId: "abc-123",
+     displayName: "Bạn",          // server trả null -> đổi thành "Bạn"
+     gender: .male,               // chữ "male" -> enum .male
+     age: 26,                     // server ko gửi age -> tự tính 2026 - 2000
+     onboardingCompletedAt: Date  // chuỗi ngày -> kiểu Date
+ )
+ ch cần cài đặc
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ */
 import Foundation
 
 public enum OnboardingMapper {
@@ -24,14 +57,14 @@ public enum OnboardingMapper {
         Flashcard(
             dishId: dto.dishId,
             title: dto.title,
-            imageURL: dto.imageUrl.flatMap(URL.init(string:)),
+            imageURL: dto.imageUrl.flatMap(URL.init(string:)),  // vì nó trả về string mà e cần url
             label: dto.label,
             tasteProfile: dto.tasteProfile
         )
     }
 
     public static func toTasteRequest(_ draft: OnboardingDraft) -> TasteProfileRequestDTO {
-        let votes = draft.cards.compactMap { card -> VoteDTO? in
+        let votes = draft.cards.compactMap { card -> VoteDTO? in   // compact map = map but remove nil
             guard let vote = draft.votes[card.dishId] else { return nil }
             return VoteDTO(dishId: card.dishId, vote: vote.rawValue)
         }
@@ -105,6 +138,7 @@ public enum OnboardingMapper {
             tasteWeight: data.tasteWeight ?? data.tasteProfile,
             likedDishIds: data.likedDishIds ?? [],
             dislikedDishIds: data.dislikedDishIds ?? [],
+            allergies: (data.allergies ?? []).map(\.allergyKey),
             onboardingVersion: data.onboardingVersion,
             onboardingCompletedAt: data.onboardingCompletedAt.flatMap(parseISO8601Date),
             isPersisted: true

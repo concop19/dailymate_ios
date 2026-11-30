@@ -25,7 +25,7 @@ struct DishListFeature {
         var isLoading: Bool = false
         var isLoadingMore: Bool = false
         var errorMessage: String?
-
+       
         init(baseParams: SearchParamsDTO) {
             self.requestParams = baseParams
         }

@@ -16,3 +16,5 @@ struct dailymateApp: App {
         }
     }
 }
+// appview. dc gắn với link ônpenUrl này để nó nhận bt dc các url này sẽ thuộc về app mik từ đó tự động mở app
+

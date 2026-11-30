@@ -68,5 +68,114 @@
             landmarkType = "14">
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "4E781F6E-EEA1-427E-AFAF-F6EA0A9E5B05"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "dailymate/Core/Clients/OnboardingSupabaseClient.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "25"
+            endingLineNumber = "25"
+            landmarkName = "OnboardingSupabaseClient"
+            landmarkType = "14">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "219DF08D-2777-4850-BA31-2B83A2B9ED15"
+            shouldBeEnabled = "No"
+            nameForDebugger = "checkPrams"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "160"
+            endingLineNumber = "160"
+            landmarkName = "fetchSuggestions(_:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "B00147FE-EEC0-4F43-93C5-52C20EB2096D"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "162"
+            endingLineNumber = "162"
+            landmarkName = "fetchSuggestions(_:)"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "B00147FE-EEC0-4F43-93C5-52C20EB2096D - 40360b3eee6ac312"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "dailymate.IngredientSuggestFeature.fetchSuggestions(inout dailymate.IngredientSuggestFeature.State) -&gt; ComposableArchitecture.Effect&lt;dailymate.IngredientSuggestFeature.Action&gt;"
+                  moduleName = "dailymate.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/manhle/dailymate/dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "162"
+                  endingLineNumber = "162">
+               </Location>
+               <Location
+                  uuid = "B00147FE-EEC0-4F43-93C5-52C20EB2096D - ae9a7cf4952eb746"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 @Sendable (ComposableArchitecture.Send&lt;dailymate.IngredientSuggestFeature.Action&gt;) async -&gt; () in dailymate.IngredientSuggestFeature.fetchSuggestions(inout dailymate.IngredientSuggestFeature.State) -&gt; ComposableArchitecture.Effect&lt;dailymate.IngredientSuggestFeature.Action&gt;"
+                  moduleName = "dailymate.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/manhle/dailymate/dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "162"
+                  endingLineNumber = "162">
+               </Location>
+               <Location
+                  uuid = "B00147FE-EEC0-4F43-93C5-52C20EB2096D - 24bd101b2c49d81a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for closure #1 @Sendable (ComposableArchitecture.Send&lt;dailymate.IngredientSuggestFeature.Action&gt;) async -&gt; () in dailymate.IngredientSuggestFeature.fetchSuggestions(inout dailymate.IngredientSuggestFeature.State) -&gt; ComposableArchitecture.Effect&lt;dailymate.IngredientSuggestFeature.Action&gt;"
+                  moduleName = "dailymate.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/manhle/dailymate/dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "162"
+                  endingLineNumber = "162">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "405751A7-ED59-428F-86D3-EBB0E65025BA"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "dailymate/Features/IngredientSuggest/IngredientSuggestFeature.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "163"
+            endingLineNumber = "163"
+            landmarkName = "fetchSuggestions(_:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

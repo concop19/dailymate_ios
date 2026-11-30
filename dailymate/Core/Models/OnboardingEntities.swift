@@ -56,10 +56,41 @@ public struct UserProfile: Codable, Equatable, Identifiable, Sendable {
     public var tasteWeight: TasteVector?
     public var likedDishIds: [String]
     public var dislikedDishIds: [String]
+    /// Khoá dị ứng (`allergy_key`: nhóm như `"seafood"` hoặc id nguyên liệu như `"7"`),
+    /// cùng định dạng với `personal.allergies` của API tìm món.
+    public var allergies: [String] = []
     public var onboardingVersion: Int?
     public var onboardingCompletedAt: Date?
     /// `true` khi hồ sơ đã có dòng trong `user_profiles`.
     public var isPersisted: Bool = true
 
     public var needsOnboarding: Bool { onboardingCompletedAt == nil }
+
+    enum CodingKeys: String, CodingKey {
+        case profileId, displayName, gender, birthYear, age, nation, homeRegion, dietType
+        case tasteWeight, likedDishIds, dislikedDishIds, allergies
+        case onboardingVersion, onboardingCompletedAt, isPersisted
+    }
+}
+
+extension UserProfile {
+    /// Decode thủ công để cache cũ (chưa có `allergies`/`isPersisted`) vẫn đọc được.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        profileId = try c.decode(String.self, forKey: .profileId)
+        displayName = try c.decode(String.self, forKey: .displayName)
+        gender = try c.decodeIfPresent(Gender.self, forKey: .gender)
+        birthYear = try c.decodeIfPresent(Int.self, forKey: .birthYear)
+        age = try c.decodeIfPresent(Int.self, forKey: .age)
+        nation = try c.decode(Nation.self, forKey: .nation)
+        homeRegion = try c.decodeIfPresent(HomeRegion.self, forKey: .homeRegion)
+        dietType = try c.decode(DietType.self, forKey: .dietType)
+        tasteWeight = try c.decodeIfPresent(TasteVector.self, forKey: .tasteWeight)
+        likedDishIds = try c.decodeIfPresent([String].self, forKey: .likedDishIds) ?? []
+        dislikedDishIds = try c.decodeIfPresent([String].self, forKey: .dislikedDishIds) ?? []
+        allergies = try c.decodeIfPresent([String].self, forKey: .allergies) ?? []
+        onboardingVersion = try c.decodeIfPresent(Int.self, forKey: .onboardingVersion)
+        onboardingCompletedAt = try c.decodeIfPresent(Date.self, forKey: .onboardingCompletedAt)
+        isPersisted = try c.decodeIfPresent(Bool.self, forKey: .isPersisted) ?? true
+    }
 }

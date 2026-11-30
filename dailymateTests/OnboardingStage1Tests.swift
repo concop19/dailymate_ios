@@ -624,6 +624,35 @@ struct OnboardingMapperSchemaTests {
     #expect(OnboardingMapper.toProfileData(draft: draft, includeIdentity: false).allergies == [])
   }
 
+  @Test("Đọc data.allergies từ server → UserProfile.allergies → personal.allergies khi tìm món")
+  func allergiesFlowIntoSearchParams() throws {
+    let json = """
+    {"profile_id":"11111111-1111-1111-1111-111111111111","data":{
+      "allergies":[{"allergy_key":"seafood"},{"allergy_key":"7","display_name":"Tôm"}]}}
+    """
+    let row = try JSONDecoder().decode(UserProfileRowDTO.self, from: Data(json.utf8))
+    let profile = OnboardingMapper.toEntity(row)
+    #expect(profile.allergies == ["seafood", "7"])
+
+    let params = SearchParamsBuilder.base(profile: profile, lat: 16.05, lon: 108.21)
+    #expect(params.personal.allergies == ["seafood", "7"])
+
+    let overridden = SearchParamsBuilder.base(profile: profile, lat: 16.05, lon: 108.21, allergies: [])
+    #expect(overridden.personal.allergies == [])
+  }
+
+  @Test("Cache UserProfile cũ (chưa có allergies) vẫn decode được")
+  func legacyCachedProfileDecodes() throws {
+    var legacy = try JSONSerialization.jsonObject(
+      with: JSONEncoder().encode(OnboardingMapper.defaultStartupProfile())
+    ) as! [String: Any]
+    legacy.removeValue(forKey: "allergies")
+    let data = try JSONSerialization.data(withJSONObject: legacy)
+    let profile = try JSONDecoder().decode(UserProfile.self, from: data)
+    #expect(profile.allergies == [])
+    #expect(profile.isPersisted == false)
+  }
+
   @Test("Bootstrap: ưu tiên active_profile_id, sau đó sort_order nhỏ nhất")
   func selectStartupRow() throws {
     let json = """

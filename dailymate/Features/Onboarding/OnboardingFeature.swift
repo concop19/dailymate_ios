@@ -97,6 +97,7 @@ struct OnboardingFeature {
         state.draft.step = max(state.draft.step, 1)
 
         let currentYear = Calendar(identifier: .gregorian).component(.year, from: now)
+          // lịch dương
         state.profile.gender = gender
         state.profile.birthYear = birthYear
         state.profile.age = max(1, currentYear - birthYear)
@@ -135,6 +136,7 @@ struct OnboardingFeature {
         state.draft.step = max(state.draft.step, 3)
 
         state.profile.dietType = dietType
+        state.profile.allergies = state.draft.allergyKeysForRequest
 
         state.path.append(.stage4(Stage4FlashcardsFeature.State(draft: state.draft)))
         return .none

@@ -20,7 +20,7 @@ enum SearchParamsBuilder {
         province: String? = nil,
         dishCategory: HomeFeature.DishCategory = .all,
         cookingMethods: Set<HomeFeature.CookingMethod> = [],
-        allergies: [String] = [],
+        allergies: [String]? = nil,
         costPreference: Int = defaultCostPreference,
         cuisineScope: String = "global"
     ) -> SearchParamsDTO {
@@ -34,7 +34,7 @@ enum SearchParamsBuilder {
             nation: profile?.nation.rawValue,
             likedDishIds: profile?.likedDishIds ?? [],
             dislikedDishIds: profile?.dislikedDishIds ?? [],
-            allergies: allergies,
+            allergies: allergies ?? profile?.allergies ?? [],
             maxPrepTime: defaultMaxPrepTime,
             metricsMeasured: false
         )
